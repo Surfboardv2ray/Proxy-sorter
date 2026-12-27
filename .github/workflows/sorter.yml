@@ -14,6 +14,12 @@ concurrency:
   group: proxy-sorter
   cancel-in-progress: false
 
+env:
+  # How many days of timestamped archives to keep under archives/,
+  # archives/IR/ and archives/ws_tls/. Older archived versions are
+  # deleted by the "Prune old archives" step on every run.
+  MAX_RETENTION_DAYS: '30'
+
 jobs:
   build:
 
@@ -43,6 +49,38 @@ jobs:
     - name: Grab content and update backup
       run: |
         curl https://raw.githubusercontent.com/Surfboardv2ray/Proxy-sorter/main/submerge/converted.txt -o archives/latest_backup/converted.txt
+
+    - name: Prune old archives
+      run: |
+        case "$MAX_RETENTION_DAYS" in
+          ''|*[!0-9]*|0)
+            echo "MAX_RETENTION_DAYS='$MAX_RETENTION_DAYS' is not a positive number, skipping prune."
+            exit 0
+            ;;
+        esac
+        # Keep today plus the previous (MAX_RETENTION_DAYS - 1) days,
+        # i.e. MAX_RETENTION_DAYS calendar days of archives in total.
+        cutoff=$(date -d "-$((MAX_RETENTION_DAYS - 1)) days" +'%Y-%m-%d')
+        echo "Pruning archived versions older than $cutoff (MAX_RETENTION_DAYS=$MAX_RETENTION_DAYS)"
+        for base in archives archives/IR archives/ws_tls; do
+          [ -d "$base" ] || continue
+          for dir in "$base"/*/*/; do
+            [ -d "$dir" ] || continue
+            name=$(basename "$dir")
+            day=${name%%_*}
+            case "$day" in
+              [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9])
+                if [ "$day" \< "$cutoff" ]; then
+                  echo "Deleting $dir"
+                  rm -rf "$dir"
+                fi
+                ;;
+            esac
+          done
+          # Remove month directories (YYYYMM) left empty by the prune.
+          # archives/latest_backup is not date-named and is never touched.
+          find "$base" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' -empty -delete
+        done
 
     - name: Commit and push if there are changes
       run: |
