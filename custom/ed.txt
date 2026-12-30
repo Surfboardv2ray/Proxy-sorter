@@ -1,4 +1,4 @@
-vless://429f67ae-ae34-4126-84c7-edfec0612cab@ofast.concentration.workers.dev:443?encryption=none&security=tls&sni=ofast.concentration.workers.dev&fp=chrome&type=ws&host=ofast.concentration.workers.dev&path=%2FSVNET#%40Surfboardv2ray
+vless://429f67ae-ae34-4126-84c7-edfec0612cab@sweet.concentration.workers.dev:443?encryption=none&security=tls&sni=sweet.concentration.workers.dev&fp=chrome&type=ws&host=sweet.concentration.workers.dev&path=%2FSVNET#%40Surfboardv2ray
 vless://429f67ae-ae34-4126-84c7-edfec0612cab@caretoshare.autologous.workers.dev:443?encryption=none&security=tls&sni=caretoshare.autologous.workers.dev&fp=chrome&type=ws&host=caretoshare.autologous.workers.dev&path=%2FSVNET#%40Surfboardv2ray
 vless://429f67ae-ae34-4126-84c7-edfec0612cab@embo.fedoraz.workers.dev:443?encryption=none&security=tls&sni=embo.fedoraz.workers.dev&fp=chrome&type=ws&host=embo.fedoraz.workers.dev&path=%2FSVNET#%40Surfboardv2ray
 vless://429f67ae-ae34-4126-84c7-edfec0612cab@fka.mugland.workers.dev:443?encryption=none&security=tls&sni=fka.mugland.workers.dev&fp=chrome&type=ws&host=fka.mugland.workers.dev&path=%2FSVNET#%40Surfboardv2ray
